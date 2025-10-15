@@ -49,5 +49,18 @@ Tutorial de instalación de NodeRed en W11, monitoreo con ESP32
 
 - Se usará como servidor MQTT el broker [EMQX Cloud](https://www.emqx.com/en/cloud) que en su versión gratuita permite  hasta 1000 conexiones (1000 dispositivos conectados) y sin límite de tráico de datos. Para usarlo basta con registarse en la [página del broker](https://www.emqx.com/en/cloud)
 
+- Una vez creada la cuenta, al ingresar se abrirá la consola y deberemos crear un nuevo proyecto
+
+  ![Pantalla de consola](./img/F1.png)
+
+- Una vez creado el proyecto, creamos un nuevo despliegue
+ 
+  ![Despligue](./img/F2.png)
+  ![Despligue2](./img/F3.png)
+
+- Damos clic en el broker creado
+
+  ![Broker](./img/F4.png)
+  
 
 
