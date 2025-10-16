@@ -9,7 +9,7 @@ const char* ssid = "kalli";
 const char* password = "manchoas";
 
 // 🌐 EMQX Cloud (solo TLS)
-const char* mqtt_server = "hf19a6ff.ala.us-east-1.emqxsl.com";
+const char* mqtt_server = "eac1f1f7.ala.us-east-1.emqxsl.com";
 const int mqtt_port = 8883;
 const char* mqtt_user = "ROOT";
 const char* mqtt_pass = "r00t";
@@ -44,7 +44,7 @@ void setup_wifi() {
 void reconnect() {
   while (!client.connected()) {
     Serial.print("Conectando a MQTT...");
-    String clientId = "nodemcu-A-" + String(ESP.getChipId());
+    String clientId = String(CLIENT_ID);
     if (client.connect(clientId.c_str(), mqtt_user, mqtt_pass)) {
       Serial.println("✅ Conectado a EMQX");
     } else {
@@ -77,8 +77,11 @@ void loop() {
   float t = dht.readTemperature();
 
   if (!isnan(h) && !isnan(t)) {
-    client.publish("A/temperatura", String(t).c_str(), true);
-    client.publish("A/humedad", String(h).c_str(), true);
+    String topicTemp = String(TOPIC_PREFIX) + "/temperatura";
+    String topicHum  = String(TOPIC_PREFIX) + "/humedad";
+
+    client.publish(topicTemp.c_str(), String(t).c_str(), true);
+    client.publish(topicHum.c_str(), String(h).c_str(), true);
 
     Serial.print("🌡️ Temp: ");
     Serial.print(t);

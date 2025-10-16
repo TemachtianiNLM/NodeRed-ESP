@@ -1,4 +1,4 @@
-# NodeRedESP32
+# NodeRed-ESP32-ESP8266
 Tutorial de instalación de NodeRed en W11, monitoreo con ESP32
 
 ## Instalar Node.js
