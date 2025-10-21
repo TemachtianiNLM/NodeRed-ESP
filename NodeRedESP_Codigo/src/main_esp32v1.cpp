@@ -1,16 +1,19 @@
 #include <Arduino.h>
+#include <WiFi.h>
 #include <WiFiClientSecure.h>
-
 #include <PubSubClient.h>
 #include <DHT.h>
 
 // 🟢 Pines
-#define DHTPIN 4
+#define DHTPIN 23
 #define DHTTYPE DHT11
-#define RELE1 26
-#define RELE2 27
+#define RELE1 14
+#define RELE2 33
 
 DHT dht(DHTPIN, DHTTYPE);
+
+unsigned long lastPublish = 0;
+const unsigned long publishInterval = 5000;
 
 // 🟢 WiFi
 const char* ssid = "kalli";
@@ -34,13 +37,23 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print(": ");
   Serial.println(msg);
 
-  if (String(topic) == String(TOPIC_PREFIX) + "/control/rele1") {
-    digitalWrite(RELE1, msg == "ON" ? HIGH : LOW);
-    Serial.println("[RELE1] Estado cambiado a " + msg);
-  }
-  if (String(topic) == String(TOPIC_PREFIX) + "/control/rele2") {
-    digitalWrite(RELE2, msg == "ON" ? HIGH : LOW);
-    Serial.println("[RELE2] Estado cambiado a " + msg);
+  if (String(topic) == String(TOPIC_PREFIX) + "/rele") {
+    if(msg== "RELAY1_ON"){
+      digitalWrite(RELE1, HIGH);
+      Serial.println("[RELE1] Estado cambiado a ON");
+    }
+    if(msg== "RELAY1_OFF"){
+      digitalWrite(RELE1, LOW);
+      Serial.println("[RELE1] Estado cambiado a OFF");
+    }
+    if(msg== "RELAY2_ON"){
+      digitalWrite(RELE2, HIGH);
+      Serial.println("[RELE2] Estado cambiado a ON");
+    }
+    if(msg== "RELAY2_OFF"){
+      digitalWrite(RELE2, LOW);
+      Serial.println("[RELE2] Estado cambiado a OFF");
+    }    
   }
 }
 
@@ -64,8 +77,8 @@ void reconnect() {
 
     if (client.connect(clientId.c_str(), mqtt_user, mqtt_pass)) {
       Serial.println("[MQTT] Conectado exitosamente");
-      client.subscribe((String(TOPIC_PREFIX) + "/control/rele1").c_str());
-      client.subscribe((String(TOPIC_PREFIX) + "/control/rele2").c_str());
+      client.subscribe((String(TOPIC_PREFIX) + "/rele").c_str());
+      //client.subscribe((String(TOPIC_PREFIX) + "/control/rele2").c_str());
       Serial.println("[MQTT] Suscrito a tópicos de control");
     } else {
       Serial.print("[MQTT] Falló, rc=");
@@ -99,29 +112,27 @@ void loop() {
   if (!client.connected()) reconnect();
   client.loop();
 
-  float h = dht.readHumidity();
-  float t = dht.readTemperature();
+  unsigned long now = millis();
+  if (now - lastPublish > publishInterval) {
+    lastPublish = now;
 
-  if (isnan(h) || isnan(t)) {
+    float h = dht.readHumidity();
+    float t = dht.readTemperature();
+
+    if (!isnan(h) && !isnan(t)) {
+      String topicTemp = String(TOPIC_PREFIX) + "/temperatura";
+      String topicHum  = String(TOPIC_PREFIX) + "/humedad";
+
+      client.publish(topicTemp.c_str(), String(t).c_str(), true);
+      client.publish(topicHum.c_str(), String(h).c_str(), true);
+
+      Serial.print("[Sensor] Temperatura: ");
+      Serial.print(t);
+      Serial.print(" °C | Humedad: ");
+      Serial.print(h);
+      Serial.println(" %");
+    } else {
     Serial.println("[Sensor] Error al leer DHT11");
-    return;
+    }
   }
-
-  Serial.print("[Sensor] Temperatura: ");
-  Serial.print(t);
-  Serial.print(" °C | Humedad: ");
-  Serial.print(h);
-  Serial.println(" %");
-
-  String topicTemp = String(TOPIC_PREFIX) + "/temperatura";
-  String topicHum  = String(TOPIC_PREFIX) + "/humedad";
-
-  client.publish(topicTemp.c_str(), String(t).c_str(), true);
-  client.publish(topicHum.c_str(), String(h).c_str(), true);
-
-  Serial.println("[MQTT] Datos publicados en:");
-  Serial.println("  → " + topicTemp);
-  Serial.println("  → " + topicHum);
-
-  delay(10000);
 }

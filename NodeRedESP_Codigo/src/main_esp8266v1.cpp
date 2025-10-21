@@ -1,12 +1,10 @@
-#include <Arduino.h>
-#include <ESP8266WiFi.h>
-#include <WiFiClientSecure.h>
-#include <PubSubClient.h>
-#include <DHT.h>
+#include <Arduino.h>  // Librría necesaria para compilar programas de Arduino en PlatforIO
+#include "defines.h"  // Libreía para defnir los macros para la impresión informacion en consola en modo DEBUG
+#include <ESP8266WiFi.h>  // Necesaria para la conexión WiFI  de la ESP8266
+#include <WiFiClientSecure.h> // Para la autenticación de las conexiones con el servidor MQTT
+#include <PubSubClient.h> // Para publicar y recibir mensajes usando el protocolo MQTT
+#include <DHT.h>  // Libreía para el sensor DHT11/DHT22
 
-// 📶 WiFi
-const char* ssid = "kalli";
-const char* password = "manchoas";
 
 // 🌐 EMQX Cloud (solo TLS)
 const char* mqtt_server = "eac1f1f7.ala.us-east-1.emqxsl.com";
@@ -23,34 +21,36 @@ DHT dht(DHTPIN, DHTTYPE);
 WiFiClientSecure espClient;
 PubSubClient client(espClient);
 
+
 void setup_wifi() {
-  Serial.println("Conectando a WiFi...");
+  DEBUGLN("...");
+  DEBUG("Conectando a WiFi...");
   WiFi.begin(ssid, password);
   int intentos = 0;
   while (WiFi.status() != WL_CONNECTED && intentos < 20) {
     delay(500);
-    Serial.print(".");
+    DEBUG(".");
     intentos++;
   }
   if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("\n✅ WiFi conectado");
-    Serial.print("IP local: ");
-    Serial.println(WiFi.localIP());
+    DEBUG("\n✅ WiFi conectado");
+    DEBUG("IP local: ");
+    DEBUGLN(WiFi.localIP());
   } else {
-    Serial.println("\n❌ Error al conectar WiFi");
+    DEBUG("\n❌ Error al conectar WiFi");
   }
 }
 
 void reconnect() {
   while (!client.connected()) {
-    Serial.print("Conectando a MQTT...");
+    DEBUG("Conectando a MQTT...");
     String clientId = String(CLIENT_ID);
     if (client.connect(clientId.c_str(), mqtt_user, mqtt_pass)) {
-      Serial.println("✅ Conectado a EMQX");
+      DEBUGLN("✅ Conectado a EMQX");
     } else {
-      Serial.print("❌ Error MQTT: ");
-      Serial.print(client.state());
-      Serial.println(" → Reintentando en 5s");
+      DEBUG("❌ Error MQTT: ");
+      DEBUG(client.state());
+      DEBUGLN(" → Reintentando en 5s");
       delay(5000);
     }
   }
@@ -83,14 +83,14 @@ void loop() {
     client.publish(topicTemp.c_str(), String(t).c_str(), true);
     client.publish(topicHum.c_str(), String(h).c_str(), true);
 
-    Serial.print("🌡️ Temp: ");
-    Serial.print(t);
-    Serial.print(" °C | 💧 Hum: ");
-    Serial.print(h);
-    Serial.println(" %");
+    DEBUG("🌡️ Temp: ");
+    DEBUG(t);
+    DEBUG(" °C | 💧 Hum: ");
+    DEBUG(h);
+    DEBUGLN(" %");
   } else {
-    Serial.println("⚠️ Error al leer el sensor DHT11");
+    DEBUGLN("⚠️ Error al leer el sensor DHT11");
   }
 
-  delay(10000);  // Espera 10 segundos
+  delay(5000);  // Espera 5 segundos
 }
