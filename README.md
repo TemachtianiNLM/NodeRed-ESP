@@ -6,12 +6,26 @@ Tutorial de instalación y configuración de un sistema  de monitoreo de datos u
   - [Configuración del servicio MQTT](#configuración-del-servicio-mqtt)
   - [Programción de las tarjetas de desarrollo](#programción-de-las-tarjetas-de-desarrollo)
     - [ESP8266 - Versión 1: Sin autenticación TLS](#esp8266---versión-1-sin-autenticación-tls)
+      - [Circuito de conexión](#diagrama-de-conexión)
       - [Librerias usadas](#librerias-usadas)
       - [defines.h](#definesh)
       - [Confuguración Wifi](#confuguración-wifi)
       - [Configuración de sensores](#configuración-de-sensores)
       - [Configuración MQTT](#configuración-mqtt)
       - [Setup y Loop](#setup-y-loop)
+    - [ESP32 - Versión 1: Sin autenticación](#esp32---versión-1-sin-autenticación)
+      - [Circuito de conexión](#circuito-de-conexión)
+      - [Descripción General](#descripción-general)
+      - [Configuración de Hardware](#configuración-de-hardware)
+      - [Librerías Incluidas](#librerías-incluidas)
+      - [Configuración WiFi](#configuración-wifi)
+      - [Configuración MQTT Seguro](#configuración-mqtt-seguro)
+      - [Función Callback MQTT](#función-callback-mqtt)
+      - [Función Setup()](#función-setup)
+      - [Función Loop()](#funci)
+      - [Lectura y Publicación de Sensores](#️lectura-y-publicación-de-sensores)
+      - [Control de Relevadores](#control-de-relevadores)
+      - [Reconexión MQTT](#reconexión-mqtt)
   - [NodeRed](#nodered)
     - [Instalar Node.js](#instalar-nodejs)
     - [Instalar NodeRed](#instalar-nodered)
@@ -46,7 +60,7 @@ Tutorial de instalación y configuración de un sistema  de monitoreo de datos u
 
 Para la programación de las tarjetas de desarrollo se usa el IDE VSCODE, con la extensión PlatforIO. A continuación se presentan las partes m;as importantes del código, el código completo se encuentra en la [src](NodeRedESP_Codigo\src) del proyecto.
 
-### ESP8266 - Versión 1: Sin autenticación TLS
+### ESP8266 - Versión 1: Sin autenticación
 
 #### Diagrama de conexión
 
@@ -207,6 +221,160 @@ void loop() {
   }
 
   delay(5000);  // Espera 5 segundos
+}
+```
+
+### ESP32 - Versión 1: Sin autenticación 
+
+#### Circuito de conexión
+
+![Circuito de conexión](/img/ESP32_conexion.png)
+
+#### Descripción General
+Este código implementa un sistema IoT con ESP32 que:
+- Monitorea temperatura y humedad (DHT11)
+- Controla 2 relevadores mediante MQTT
+- Se conecta via WiFi con seguridad TLS
+- Publica datos periódicamente
+
+#### 🔧 Configuración de Hardware
+**Pines Utilizados:**
+```cpp
+#define DHTPIN 23      // Sensor DHT11
+#define DHTTYPE DHT11  // Tipo de sensor
+#define RELE1 14       // Relevador 1
+#define RELE2 33       // Relevador 2
+```
+
+**Conexiones:**
+
+- DHT11: Pin 23 (+5V, GND, Data)
+- Relevador 1: Pin 14
+- Relevador 2: Pin 33
+
+#### Librerías Incluidas
+```cpp
+#include <Arduino.h>        // Framework Arduino
+#include <WiFi.h>           // Conexión WiFi
+#include <WiFiClientSecure.h> // Cliente seguro TLS
+#include <PubSubClient.h>   // Cliente MQTT
+#include <DHT.h>           // Sensor DHT11
+```
+#### Configuración WiFi
+```cpp
+const char* ssid = "kalli";
+const char* password = "manchoas";
+```
+
+**Función setup_wifi():**
+
+  - Intenta conexión a la red WiFi
+  - Muestra progreso con puntos "."
+  - Al conectar, muestra IP asignada
+#### Configuración MQTT Seguro
+```cpp
+const char* mqtt_server = "eac1f1f7.ala.us-east-1.emqxsl.com";
+const int mqtt_port = 8883;  // Puerto seguro TLS
+const char* mqtt_user = "ROOT";
+const char* mqtt_pass = "r00t";
+```
+**Características:**
+  - Puerto 8883: Comunicación encriptada TLS
+  - *setInsecure()*: Sin verificación de certificado (no recomendado para producción)
+
+#### Función Callback MQTT
+  - Mecanismo de Recepción:
+  ```cpp
+  void callback(char* topic, byte* payload, unsigned int length) {
+  String msg;
+  for (int i = 0; i < length; i++) msg += (char)payload[i];
+  ```
+**Comandos Soportados:**
+
+| Comando | Acción | Pin   |
+|:-------|:-----:|:--------:|
+| RELAY1_ON   | Activa Relevador 1   | GPIO 14   |
+| RELAY1_OFF |	Desactiva Relevador 1|	GPIO 14|
+| RELAY2_ON |	Activa Relevador 2|	GPIO 33|
+| RELAY2_OFF |	Desactiva Relevador 2|	GPIO 33|
+
+
+#### Función Setup()
+Secuencia de Inicialización:
+  - Serial: 115200 bauds
+  - GPIO: Configura pines de relevadores como salidas
+  - DHT11: Inicia sensor
+  - WiFi: Conexión a red
+  - MQTT: Configura cliente seguro y callback
+
+```cpp
+void setup() {
+  Serial.begin(115200);
+  pinMode(RELE1, OUTPUT);
+  pinMode(RELE2, OUTPUT);
+  digitalWrite(RELE1, LOW);  // Estado inicial OFF
+  digitalWrite(RELE2, LOW);
+  dht.begin();
+  setup_wifi();
+  // ... resto de configuración
+}
+```
+
+#### Función Loop()
+**Lógica Principal:**
+```cpp
+void loop() {
+  if (!client.connected()) reconnect();  // Reconexión MQTT
+  client.loop();  // Procesa mensajes entrantes
+  
+  // Publicación periódica cada 5 segundos
+  if (now - lastPublish > publishInterval) {
+    // Leer y publicar sensores
+  }
+}
+```
+
+#### Lectura y Publicación de Sensores
+**Proceso de Lectura:**
+```cpp
+float h = dht.readHumidity();
+float t = dht.readTemperature();
+
+if (!isnan(h) && !isnan(t)) {
+  // Publica en tópicos:
+  // - [TOPIC_PREFIX]/temperatura
+  // - [TOPIC_PREFIX]/humedad
+}
+```
+
+**Características:**
+
+  - Intervalo: 5 segundos (5000 ms)
+  - Validación: Verifica lecturas válidas con isnan()
+  - Retención: Mensajes MQTT retenidos (true en publish)
+#### Control de Relevadores
+
+**Estados Lógicos:**
+```cpp
+digitalWrite(RELE1, HIGH);  // ACTIVADO
+digitalWrite(RELE1, LOW);   // DESACTIVADO
+```
+
+#### Reconexión MQTT
+
+**Proceso de Reconexión:**
+```cpp
+void reconnect() {
+  while (!client.connected()) {
+    String clientId = String(CLIENT_ID);
+    if (client.connect(clientId.c_str(), mqtt_user, mqtt_pass)) {
+      // Reconexión exitosa
+      client.subscribe((String(TOPIC_PREFIX) + "/rele").c_str());
+    } else {
+      // Espera 5 segundos antes de reintentar
+      delay(5000);
+    }
+  }
 }
 ```
 
@@ -418,7 +586,7 @@ return msg;
 ![base de datos](/img/F28.png)
 ![base de datos](/img/F29.png)
 
-#### Gráfica de hsitorial
+#### Gráfica de historial
 
 Se crea un nuevo *dashboard* en el cual el usuario podrá seleccionar el **dispositivo**, **sensor**, **fecha de inicio** y **fecha de fin**, para obtener una gráfica de los sensores. Además de dos botones uno para realizar la consulta con los datos especificados y otro mas para borrar la gráfica.
 
@@ -538,8 +706,151 @@ let consulta = {
 return [borrar, consulta];
 ```
 
+**Nodo fnction 5**
+
+Esta función permite formatear los datos para que el nodo gráfica pueda interpretarlos correctamente.
+
+![historial](/img/F43.png)
+
+*Código:*
+
+```javascript
+let sensor = msg.sensor || flow.get("sensor") || "sensor";
+
+// Si ya está formateado (viene del limpiador), lo dejamos pasar
+if (Array.isArray(msg.payload) && msg.payload[0]?.timestamp && msg.payload[0]?.payload !== undefined) {
+  return [msg.payload];
+}
+
+// Si viene de la base de datos, lo formateamos
+if (Array.isArray(msg.payload)) {
+  msg.payload = msg.payload.map(row => ({
+    topic: sensor,
+    payload: row[sensor],
+    timestamp: new Date(row.timestamp).toISOString()
+  }));
+  return [msg.payload];
+}
+
+// Si no es nada útil, lo ignoramos
+node.warn("msg.payload no es un array válido");
+return null;rn [borrar, consulta];
+```
+
+**Nodo Gráfica**
+
+En este nodo se configura el tipo de gráfica y los parámetros asociados a ella
+
+![historial](/img/F44.png)
+
+**Nodo Borrar**
+
+Es un nodo tipo *button* que enía un arrgelo vacio de datos a la gráfica para limpiarla.
+
+![historial](/img/F45.png)
+
+#### Control de reelevadores
+
+Para controlar los reelevadores usaremos dos *switch* conectados a un nodo *mqqt out*
+
+![historial](/img/F46.png)
+
+**Nodo switch**
+
+![historial](/img/F47.png)
+
+**Nodo mqtt out**
+
+![historial](/img/F48.png)
 
 
+## Acceso remoto
 
+En caso de no contar con una IP Pública es posible acceder mediante la creación de una VPN, para ello se usará **ZeroTier**, este servicio en su versión gratuita permite la creación de una VPN con hasta 10 dispositivos. El paso a paso para configurar **ZeroTier** y acceder a Node-Red de manera remota se describe a continuación.
 
+1. **Instalar ZeroTier en la PC con Node-Red**
+  
+    1.1 Descargar ZeroTier
+    - Ve a zerotier.com/download
+    - Descarga "ZeroTier One for Windows"
+    - Ejecuta el instalador .msi
 
+    1.2 Instalar
+      - Sigue el asistente de instalación (todo por defecto)
+      - Al final, se abrirá la interfaz de ZeroTier
+
+2. **Crear y configuarar la red en ZeroTier**
+
+    2.1 Crear cuenta y red
+    - Ve a my.zerotier.com
+    - Regístrate (es gratuito)
+    - Haz clic en "Create a Network"
+    - Anota el Network ID (ej: 1a2b3c4d5e67890f)
+
+    2.2 Configurar la red
+    - En el panel de tu red recién creada:
+      - Pestaña "Settings":
+        - ✅ Name: "Mi Node-RED" (opcional)
+        - ✅ Access Control: "Private" (recomendado)
+      - Pestaña "Advanced": 
+        - ✅ IPv4 Auto-Assign: Marcar esta opción
+    - La red creará automáticamente IPs como 10.147.20.x
+
+3. **Unir la PC a la red**
+
+    3.1 Desde la interfaz gráfica
+      - Abre ZeroTier (busca en el menú inicio)
+      - Haz clic en "Join Network"
+      - Pega el Network ID que anotaste
+      - Haz clic en "Join"
+
+    3.2 Desde PowerShell como administrador
+    ```bash
+    zerotier-cli join [NETWORK_ID]
+    ```
+    3.3 Autorizar el dispositivo
+      - Vuelve a my.zerotier.com
+      - En tu red, ve a la pestaña "Members"
+      - Encuentra tu PC (aparecerá con checkbox vacío)
+      - Marca el checkbox para autorizarlo
+      - Anota la IP asignada (ej: 10.147.20.15)
+
+4. **Configurar Node-Red**
+
+    4.1 Verificar configuración Node-RED
+      - Asegúrate que Node-RED acepte conexiones externas:
+      - Edita settings.js (generalmente en %USERPROFILE%\.node-red\)
+      - Busca y configura:
+      ```javascript
+      javascript
+      uiHost: "0.0.0.0",
+      uiPort: 1880,
+      ```
+    4.2 Reiniciar Node-RED
+    ```bash
+    node-red-stop
+    node-red-start
+    ```
+5. **Configurar sispositivos remotos**
+    5.1 En tu laptop/teléfono remoto:
+      - Windows/Mac: Descarga e instala ZeroTier
+      - Android/iOS: Instala app "ZeroTier One" desde tienda oficial
+    5.2 Unir dispositivo a la red:
+      - Abre ZeroTier en el dispositivo remoto
+      - Join Network → pega el mismo Network ID
+      - Autorizar en my.zerotier.com
+    5.3 Ver IPs asignadas:
+      - En my.zerotier.com → tu red → "Members"
+6. **Acceder a Node-Red remotamente**
+    6.1 Desde cualquier dispositivo en la red ZeroTier (Reemplaza 10.147.20.15 con la IP de tu PC):
+    ```
+    http://10.147.20.15:1880
+    ```
+
+7. **Configuración adicional de seguridad**
+    7.1 Firewall de Windows
+      - Abre el puerto 1880 para ZeroTier, desde el powershell:
+      ```bash
+      New-NetFirewallRule -DisplayName "Node-RED ZeroTier" -Direction Inbound -Protocol TCP -LocalPort 1880 -Action Allow
+      ```
+      

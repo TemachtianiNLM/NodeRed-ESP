@@ -8,1629 +8,277 @@
         "env": []
     },
     {
-        "id": "268a4edfe2b96c43",
-        "type": "mqtt in",
-        "z": "f02c3e3a742a7131",
-        "name": "ESP8266 A Temperatura",
-        "topic": "A/temperatura",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "a7cdda9de3af3944",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 150,
-        "y": 520,
-        "wires": [
-            [
-                "bacc3e220a062dfb"
-            ]
-        ]
-    },
-    {
-        "id": "6c04068b0f235dbc",
-        "type": "mqtt in",
-        "z": "f02c3e3a742a7131",
-        "name": "ESP8266 A Humedad",
-        "topic": "A/humedad",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "a7cdda9de3af3944",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 140,
-        "y": 560,
-        "wires": [
-            [
-                "cbc4f4895a95d1c9"
-            ]
-        ]
-    },
-    {
-        "id": "d3f095e98aefce53",
-        "type": "mqtt in",
-        "z": "f02c3e3a742a7131",
-        "name": "ESP8266 B Temperatura",
-        "topic": "B/temperatura",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "a7cdda9de3af3944",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 150,
-        "y": 600,
-        "wires": [
-            [
-                "158d69737f3992f0"
-            ]
-        ]
-    },
-    {
-        "id": "7a20e46a1ce0e05b",
-        "type": "mqtt in",
-        "z": "f02c3e3a742a7131",
-        "name": "ESP8266 B Humedad",
-        "topic": "B/humedad",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "a7cdda9de3af3944",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 140,
-        "y": 640,
-        "wires": [
-            [
-                "a04502888365c1ce"
-            ]
-        ]
-    },
-    {
-        "id": "34893a2780632031",
-        "type": "mqtt in",
-        "z": "f02c3e3a742a7131",
-        "name": "ESP32 A Temperatura",
-        "topic": "C/temperatura",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "a7cdda9de3af3944",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 140,
-        "y": 680,
-        "wires": [
-            [
-                "72a1d451241a7e45"
-            ]
-        ]
-    },
-    {
-        "id": "0a4cd0d8ea399498",
-        "type": "mqtt in",
-        "z": "f02c3e3a742a7131",
-        "name": "ESP32 A Humedad",
-        "topic": "C/humedad",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "a7cdda9de3af3944",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 130,
-        "y": 720,
-        "wires": [
-            [
-                "d4bf14f7b5974e7b"
-            ]
-        ]
-    },
-    {
-        "id": "bacc3e220a062dfb",
-        "type": "change",
-        "z": "f02c3e3a742a7131",
+        "id": "cb652ce94d556fbd",
+        "type": "tls-config",
         "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "{\"temperatura\":msg.payload}",
-                "tot": "jsonata"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 520,
-        "y": 260,
-        "wires": [
-            [
-                "e2420a8373e26b3a"
-            ]
-        ]
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "emqxsl-ca.crt",
+        "servername": "",
+        "verifyservercert": false,
+        "alpnprotocol": ""
     },
     {
-        "id": "cbc4f4895a95d1c9",
-        "type": "change",
-        "z": "f02c3e3a742a7131",
+        "id": "a7cdda9de3af3944",
+        "type": "mqtt-broker",
         "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "{\"humedad\":msg.payload}",
-                "tot": "jsonata"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 520,
-        "y": 300,
-        "wires": [
-            [
-                "e2420a8373e26b3a"
-            ]
-        ]
-    },
-    {
-        "id": "158d69737f3992f0",
-        "type": "change",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "{\"temperatura\":msg.payload}",
-                "tot": "jsonata"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 520,
-        "y": 340,
-        "wires": [
-            [
-                "a25b06bf4a72dc11"
-            ]
-        ]
-    },
-    {
-        "id": "a04502888365c1ce",
-        "type": "change",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "{\"humedad\":msg.payload}",
-                "tot": "jsonata"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 520,
-        "y": 380,
-        "wires": [
-            [
-                "a25b06bf4a72dc11"
-            ]
-        ]
-    },
-    {
-        "id": "72a1d451241a7e45",
-        "type": "change",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "{\"temperatura\":msg.payload}",
-                "tot": "jsonata"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 520,
-        "y": 420,
-        "wires": [
-            [
-                "6f65c63a024c82ce"
-            ]
-        ]
-    },
-    {
-        "id": "d4bf14f7b5974e7b",
-        "type": "change",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "{\"humedad\":msg.payload}",
-                "tot": "jsonata"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 520,
-        "y": 460,
-        "wires": [
-            [
-                "6f65c63a024c82ce"
-            ]
-        ]
-    },
-    {
-        "id": "e2420a8373e26b3a",
-        "type": "join",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "mode": "custom",
-        "build": "merged",
-        "property": "payload",
-        "propertyType": "msg",
-        "key": "topic",
-        "joiner": "\\n",
-        "joinerType": "str",
-        "useparts": false,
-        "accumulate": true,
-        "timeout": "1",
-        "count": "2",
-        "reduceRight": false,
-        "reduceExp": "",
-        "reduceInit": "",
-        "reduceInitType": "",
-        "reduceFixup": "",
-        "x": 710,
-        "y": 280,
-        "wires": [
-            [
-                "1cb1f89282832195"
-            ]
-        ]
-    },
-    {
-        "id": "a25b06bf4a72dc11",
-        "type": "join",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "mode": "custom",
-        "build": "merged",
-        "property": "payload",
-        "propertyType": "msg",
-        "key": "topic",
-        "joiner": "\\n",
-        "joinerType": "str",
-        "useparts": false,
-        "accumulate": true,
-        "timeout": "1",
-        "count": "2",
-        "reduceRight": false,
-        "reduceExp": "",
-        "reduceInit": "",
-        "reduceInitType": "",
-        "reduceFixup": "",
-        "x": 710,
-        "y": 360,
-        "wires": [
-            [
-                "1d716ac5cfe28616"
-            ]
-        ]
-    },
-    {
-        "id": "6f65c63a024c82ce",
-        "type": "join",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "mode": "custom",
-        "build": "merged",
-        "property": "payload",
-        "propertyType": "msg",
-        "key": "topic",
-        "joiner": "\\n",
-        "joinerType": "str",
-        "useparts": false,
-        "accumulate": true,
-        "timeout": "1",
-        "count": "2",
-        "reduceRight": false,
-        "reduceExp": "",
-        "reduceInit": "",
-        "reduceInitType": "",
-        "reduceFixup": "",
-        "x": 710,
-        "y": 440,
-        "wires": [
-            [
-                "266304d9c874bd36"
-            ]
-        ]
-    },
-    {
-        "id": "1cb1f89282832195",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Set Device",
-        "func": "msg.device = \"A\"\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 970,
-        "y": 280,
-        "wires": [
-            [
-                "3591118be0794471",
-                "5d04490b1423e1fa",
-                "d06a8640c6a7b41c"
-            ]
-        ]
-    },
-    {
-        "id": "2518fcb0301ac0d8",
-        "type": "inject",
-        "z": "f02c3e3a742a7131",
-        "name": "A/Temperatura",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "1",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "1",
-        "topic": "A/temperatura",
-        "payload": "iso",
-        "payloadType": "date",
-        "x": 100,
-        "y": 260,
-        "wires": [
-            [
-                "724b209f014f34b1"
-            ]
-        ]
-    },
-    {
-        "id": "724b209f014f34b1",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "function random",
-        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 300,
-        "y": 260,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "376788b3c6fbc0f7",
-        "type": "inject",
-        "z": "f02c3e3a742a7131",
-        "name": "A/Humedad",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "1",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "1",
-        "topic": "A/Humedad",
-        "payload": "iso",
-        "payloadType": "date",
-        "x": 90,
-        "y": 300,
-        "wires": [
-            [
-                "f6ffdd8d9a2e4248"
-            ]
-        ]
-    },
-    {
-        "id": "0daa46356c0ad6f1",
-        "type": "inject",
-        "z": "f02c3e3a742a7131",
-        "name": "B/Temperatura",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "10",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "1",
-        "topic": "B/Temperatura",
-        "payload": "iso",
-        "payloadType": "date",
-        "x": 100,
-        "y": 340,
-        "wires": [
-            [
-                "885c1d4d64beb540"
-            ]
-        ]
-    },
-    {
-        "id": "60bc68fd35c427cb",
-        "type": "inject",
-        "z": "f02c3e3a742a7131",
-        "name": "B/Humedad",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "10",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "1",
-        "topic": "B/Humedad",
-        "payload": "iso",
-        "payloadType": "date",
-        "x": 90,
-        "y": 380,
-        "wires": [
-            [
-                "625ad097456709c3"
-            ]
-        ]
-    },
-    {
-        "id": "f3359c56e9b64a14",
-        "type": "inject",
-        "z": "f02c3e3a742a7131",
-        "name": "C/Temperatura",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "10",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "1",
-        "topic": "C/Temperatura",
-        "payload": "iso",
-        "payloadType": "date",
-        "x": 100,
-        "y": 420,
-        "wires": [
-            [
-                "3d7005874718cf2e"
-            ]
-        ]
-    },
-    {
-        "id": "38462b13444bbb62",
-        "type": "inject",
-        "z": "f02c3e3a742a7131",
-        "name": "C/Humedad",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "10",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "1",
-        "topic": "C/Humedad",
-        "payload": "iso",
-        "payloadType": "date",
-        "x": 90,
-        "y": 460,
-        "wires": [
-            [
-                "26e607a1bd55cb22"
-            ]
-        ]
-    },
-    {
-        "id": "f6ffdd8d9a2e4248",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "function random",
-        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 300,
-        "y": 300,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "885c1d4d64beb540",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "function random",
-        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 300,
-        "y": 340,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "625ad097456709c3",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "function random",
-        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 300,
-        "y": 380,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "3d7005874718cf2e",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "function random",
-        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 300,
-        "y": 420,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "26e607a1bd55cb22",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "function random",
-        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 300,
-        "y": 460,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "1d716ac5cfe28616",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Set Device",
-        "func": "msg.device = \"B\"\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 970,
-        "y": 360,
-        "wires": [
-            [
-                "3591118be0794471",
-                "5d04490b1423e1fa",
-                "d06a8640c6a7b41c"
-            ]
-        ]
-    },
-    {
-        "id": "266304d9c874bd36",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Set Device",
-        "func": "msg.device = \"C\"\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 970,
-        "y": 440,
-        "wires": [
-            [
-                "3591118be0794471",
-                "5d04490b1423e1fa",
-                "d06a8640c6a7b41c"
-            ]
-        ]
-    },
-    {
-        "id": "7ba381ee27d2ed20",
-        "type": "mysql",
-        "z": "f02c3e3a742a7131",
-        "mydb": "e8f832682396ab04",
-        "name": "Base de datos",
-        "x": 1400,
-        "y": 360,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "3591118be0794471",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "function INSERT",
-        "func": "msg.topic = \"INSERT INTO datos (dispositivo, temperatura, humedad, timestamp) VALUES (?, ?, ?, ?)\";\nmsg.payload = [msg.device, msg.payload.temperatura, msg.payload.humedad, Date.now()];\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1190,
-        "y": 360,
-        "wires": [
-            [
-                "7ba381ee27d2ed20"
-            ]
-        ]
-    },
-    {
-        "id": "ecfb732cbea032cd",
-        "type": "ui_dropdown",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "label": "Seleccionar dispositivo T",
-        "tooltip": "",
-        "place": "Seleccionar dispositivo",
-        "group": "c18fefd4454d400a",
-        "order": 1,
-        "width": 12,
-        "height": 1,
-        "passthru": true,
-        "multiple": false,
-        "options": [
-            {
-                "label": "Dispositivo A",
-                "value": "A",
-                "type": "str"
-            },
-            {
-                "label": "Dispositivo B",
-                "value": "B",
-                "type": "str"
-            },
-            {
-                "label": "Dispositivo C",
-                "value": "C",
-                "type": "str"
-            }
-        ],
-        "payload": "",
-        "topic": "deviceSeleccionado",
-        "topicType": "flow",
-        "className": "",
-        "x": 430,
-        "y": 580,
-        "wires": [
-            [
-                "11d833944a3ba546"
-            ]
-        ]
-    },
-    {
-        "id": "11d833944a3ba546",
-        "type": "change",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "deviceSeleccionado",
-                "pt": "flow",
-                "to": "payload",
-                "tot": "msg",
-                "dc": true
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 680,
-        "y": 580,
-        "wires": [
-            [
-                "5d04490b1423e1fa"
-            ]
-        ]
-    },
-    {
-        "id": "5d04490b1423e1fa",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Muestra Temp",
-        "func": "let seleccionado = flow.get(\"deviceSeleccionado\");\nif (msg.device === seleccionado) {\n    return msg;\n}\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1280,
-        "y": 580,
-        "wires": [
-            [
-                "e8cbaa67b2f8b90f"
-            ]
-        ]
-    },
-    {
-        "id": "e8cbaa67b2f8b90f",
-        "type": "ui_artlessgauge",
-        "z": "f02c3e3a742a7131",
-        "group": "c18fefd4454d400a",
-        "order": 3,
-        "width": 10,
-        "height": 10,
-        "name": "Temperatura",
-        "icon": "fa-thermometer-half",
-        "label": "Temperatura",
-        "unit": "ºC",
-        "layout": "radial",
-        "decimals": "2",
-        "differential": false,
-        "minmax": true,
-        "colorTrack": "#555555",
-        "style": "",
-        "colorFromTheme": true,
-        "property": "payload.temperatura",
-        "secondary": "secondary",
-        "inline": false,
-        "animate": true,
-        "sectors": [
-            {
-                "val": 0,
-                "col": "#ff0000",
-                "t": "min",
-                "dot": 0
-            },
-            {
-                "val": 33,
-                "col": "#ffff00",
-                "t": "sec",
-                "dot": 0
-            },
-            {
-                "val": 66,
-                "col": "#00ffff",
-                "t": "sec",
-                "dot": 0
-            },
-            {
-                "val": 100,
-                "col": "#00ffff",
-                "t": "max",
-                "dot": 0
-            }
-        ],
-        "lineWidth": "15",
-        "bgcolorFromTheme": true,
-        "diffCenter": "",
-        "x": 1470,
-        "y": 580,
-        "wires": []
-    },
-    {
-        "id": "6949ed97a4096530",
-        "type": "ui_dropdown",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "label": "Seleccionar dispositivo H",
-        "tooltip": "",
-        "place": "Seleccionar dispositivo",
-        "group": "57a7853f4c06145a",
-        "order": 1,
-        "width": 12,
-        "height": 1,
-        "passthru": true,
-        "multiple": false,
-        "options": [
-            {
-                "label": "Dispositivo A",
-                "value": "A",
-                "type": "str"
-            },
-            {
-                "label": "Dispositivo B",
-                "value": "B",
-                "type": "str"
-            },
-            {
-                "label": "Dispositivo C",
-                "value": "C",
-                "type": "str"
-            }
-        ],
-        "payload": "",
-        "topic": "deviceSeleccionado",
-        "topicType": "flow",
-        "className": "",
-        "x": 430,
-        "y": 640,
-        "wires": [
-            [
-                "6d222ec4ccca0c1d"
-            ]
-        ]
-    },
-    {
-        "id": "6d222ec4ccca0c1d",
-        "type": "change",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "deviceSeleccionado",
-                "pt": "flow",
-                "to": "payload",
-                "tot": "msg",
-                "dc": true
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 680,
-        "y": 640,
-        "wires": [
-            [
-                "d06a8640c6a7b41c"
-            ]
-        ]
-    },
-    {
-        "id": "d06a8640c6a7b41c",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Muestra Hum",
-        "func": "let seleccionado = flow.get(\"deviceSeleccionado\");\nif (msg.device === seleccionado) {\n    return msg;\n}\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1280,
-        "y": 640,
-        "wires": [
-            [
-                "8c7ac737caac6fab"
-            ]
-        ]
-    },
-    {
-        "id": "8c7ac737caac6fab",
-        "type": "ui_artlessgauge",
-        "z": "f02c3e3a742a7131",
-        "group": "57a7853f4c06145a",
-        "order": 3,
-        "width": 10,
-        "height": 10,
-        "name": "Humedad",
-        "icon": "fa-tint",
-        "label": "Humedad",
-        "unit": "%",
-        "layout": "radial",
-        "decimals": "2",
-        "differential": false,
-        "minmax": false,
-        "colorTrack": "#555555",
-        "style": "5,5",
-        "colorFromTheme": true,
-        "property": "payload.humedad",
-        "secondary": "secondary",
-        "inline": false,
-        "animate": true,
-        "sectors": [
-            {
-                "val": 0,
-                "col": "#95bbf9",
-                "t": "min",
-                "dot": 0
-            },
-            {
-                "val": 33,
-                "col": "#4051ce",
-                "t": "sec",
-                "dot": 0
-            },
-            {
-                "val": 66,
-                "col": "#002aff",
-                "t": "sec",
-                "dot": 0
-            },
-            {
-                "val": 100,
-                "col": "#002aff",
-                "t": "max",
-                "dot": 0
-            }
-        ],
-        "lineWidth": "15",
-        "bgcolorFromTheme": true,
-        "diffCenter": "",
-        "x": 1460,
-        "y": 640,
-        "wires": []
-    },
-    {
-        "id": "0d978c6b2cf1e276",
-        "type": "ui_dropdown",
-        "z": "f02c3e3a742a7131",
-        "name": "Dispositivo",
-        "label": "Dispositivo",
-        "tooltip": "",
-        "place": "Select option",
-        "group": "cc29813f61b2f3d9",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "passthru": true,
-        "multiple": false,
-        "options": [
-            {
-                "label": "Dispositivo A",
-                "value": "A",
-                "type": "str"
-            },
-            {
-                "label": "Dispositivo B",
-                "value": "B",
-                "type": "str"
-            },
-            {
-                "label": "Dispositivo C",
-                "value": "C",
-                "type": "str"
-            }
-        ],
-        "payload": "",
-        "topic": "payload",
-        "topicType": "msg",
-        "className": "",
-        "x": 390,
-        "y": 920,
-        "wires": [
-            [
-                "a1e8e109ae998988"
-            ]
-        ]
-    },
-    {
-        "id": "969a7f84715d816d",
-        "type": "ui_dropdown",
-        "z": "f02c3e3a742a7131",
-        "name": "Sensor",
-        "label": "Sensor",
-        "tooltip": "",
-        "place": "Select option",
-        "group": "cc29813f61b2f3d9",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "passthru": true,
-        "multiple": false,
-        "options": [
-            {
-                "label": "Temperatura",
-                "value": "temperatura",
-                "type": "str"
-            },
-            {
-                "label": "Humedad",
-                "value": "humedad",
-                "type": "str"
-            }
-        ],
-        "payload": "",
-        "topic": "payload",
-        "topicType": "msg",
-        "className": "",
-        "x": 380,
-        "y": 980,
-        "wires": [
-            [
-                "263156bfc802c90f"
-            ]
-        ]
-    },
-    {
-        "id": "2ca2377d86e0b463",
-        "type": "ui_date_picker",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "label": "Inicio",
-        "group": "cc29813f61b2f3d9",
-        "order": 3,
-        "width": 0,
-        "height": 0,
-        "passthru": true,
-        "topic": "payload",
-        "topicType": "msg",
-        "className": "",
-        "x": 370,
-        "y": 1040,
-        "wires": [
-            [
-                "e27d102362aed02f"
-            ]
-        ]
-    },
-    {
-        "id": "14e9570797c9a0fe",
-        "type": "ui_date_picker",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "label": "Fin",
-        "group": "cc29813f61b2f3d9",
-        "order": 4,
-        "width": 0,
-        "height": 0,
-        "passthru": true,
-        "topic": "payload",
-        "topicType": "msg",
-        "className": "",
-        "x": 370,
-        "y": 1100,
-        "wires": [
-            [
-                "b66e53eb7eca76cb"
-            ]
-        ]
-    },
-    {
-        "id": "cf9d5507a46779e8",
-        "type": "join",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "mode": "custom",
-        "build": "object",
-        "property": "payload",
-        "propertyType": "msg",
-        "key": "payload",
-        "joiner": "\\n",
-        "joinerType": "str",
-        "useparts": false,
-        "accumulate": true,
-        "timeout": "",
-        "count": "4",
-        "reduceRight": false,
-        "reduceExp": "",
-        "reduceInit": "",
-        "reduceInitType": "",
-        "reduceFixup": "",
-        "x": 790,
-        "y": 1020,
-        "wires": [
-            [
-                "418ce504d63b0569"
-            ]
-        ]
-    },
-    {
-        "id": "e27d102362aed02f",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Fecha Inicio",
-        "func": "flow.set(\"fechaInicio\", new Date(msg.payload).getTime());\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 570,
-        "y": 1040,
-        "wires": [
-            [
-                "cf9d5507a46779e8"
-            ]
-        ]
-    },
-    {
-        "id": "b66e53eb7eca76cb",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Fecha Fin",
-        "func": "flow.set(\"fechaFin\", new Date(msg.payload).getTime());\nreturn null;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 560,
-        "y": 1100,
-        "wires": [
-            [
-                "cf9d5507a46779e8"
-            ]
-        ]
-    },
-    {
-        "id": "418ce504d63b0569",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Limpiar payload",
-        "func": "delete msg.payload;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 960,
-        "y": 1020,
-        "wires": [
-            [
-                "9a73929ca5af6ce2"
-            ]
-        ]
-    },
-    {
-        "id": "9a73929ca5af6ce2",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "SELECT",
-        "func": "let dispositivo = flow.get(\"device\");\nlet sensor = flow.get(\"sensor\");\nlet inicio = flow.get(\"fechaInicio\");\nlet fin = flow.get(\"fechaFin\");\n\nif (!dispositivo || !sensor || !inicio || !fin) {\n  node.warn(\"Faltan parámetros para ejecutar la consulta\");\n  return null;\n}\n\nmsg.topic = `SELECT timestamp, ${sensor} FROM datos WHERE dispositivo = '${dispositivo}' AND timestamp BETWEEN ${inicio} AND ${fin} ORDER BY timestamp ASC`;\nmsg.sensor = sensor;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1160,
-        "y": 1020,
-        "wires": [
-            [
-                "9f90f3c1c70a3294"
-            ]
-        ]
-    },
-    {
-        "id": "9f90f3c1c70a3294",
-        "type": "mysql",
-        "z": "f02c3e3a742a7131",
-        "mydb": "e8f832682396ab04",
-        "name": "Base de datos",
-        "x": 1360,
-        "y": 1020,
-        "wires": [
-            [
-                "8b3a924f0ceb84f6",
-                "4b0186a50416653a"
-            ]
-        ]
-    },
-    {
-        "id": "4b0186a50416653a",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Datos Grafica",
-        "func": "let sensor = msg.sensor || flow.get(\"sensor\") || \"sensor\";\n\n// Si ya está formateado (viene del limpiador), lo dejamos pasar\nif (Array.isArray(msg.payload) && msg.payload[0]?.timestamp && msg.payload[0]?.payload !== undefined) {\n  return [msg.payload];\n}\n\n// Si viene de la base de datos, lo formateamos\nif (Array.isArray(msg.payload)) {\n  msg.payload = msg.payload.map(row => ({\n    topic: sensor,\n    payload: row[sensor],\n    timestamp: new Date(row.timestamp).toISOString()\n  }));\n  return [msg.payload];\n}\n\n// Si no es nada útil, lo ignoramos\nnode.warn(\"msg.payload no es un array válido\");\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1620,
-        "y": 1020,
-        "wires": [
-            [
-                "050cc3cdcead84c0"
-            ]
-        ]
-    },
-    {
-        "id": "050cc3cdcead84c0",
-        "type": "ui_chart",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "group": "787c46190baaf10e",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "label": "Gráfica",
-        "chartType": "line",
-        "legend": "false",
-        "xformat": "DD/MM/YYYY HH:mm",
-        "interpolate": "linear",
-        "nodata": "Ingrese los parámetros de búsqueda",
-        "dot": true,
-        "ymin": "",
-        "ymax": "",
-        "removeOlder": "52",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "604800",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#1f77b4",
-            "#aec7e8",
-            "#ff7f0e",
-            "#2ca02c",
-            "#98df8a",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 1900,
-        "y": 1020,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "87db242283caadf4",
-        "type": "ui_button",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "group": "cc29813f61b2f3d9",
-        "order": 4,
-        "width": 0,
-        "height": 0,
-        "passthru": false,
-        "label": "Consulta",
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "payload": "consultar",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "x": 640,
-        "y": 1160,
-        "wires": [
-            [
-                "bb29e0b597c7b299"
-            ]
-        ]
-    },
-    {
-        "id": "030dc104ef5d63a8",
-        "type": "ui_button",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "group": "cc29813f61b2f3d9",
-        "order": 5,
-        "width": 0,
-        "height": 0,
-        "passthru": false,
-        "label": "Borrar",
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "payload": "[]",
-        "payloadType": "json",
-        "topic": "topic",
-        "topicType": "msg",
-        "x": 1370,
-        "y": 1160,
-        "wires": [
-            [
-                "050cc3cdcead84c0"
-            ]
-        ]
-    },
-    {
-        "id": "bb29e0b597c7b299",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Consulta",
-        "func": "let sensor = flow.get(\"sensor\") || \"sensor\";\n\n// Salida 1: borrar gráfica\nlet borrar = {\n  payload: [],\n  topic: sensor\n};\n\n// Salida 2: señal para ejecutar consulta\nlet consulta = {\n  payload: \"consultar\"\n};\n\nreturn [borrar, consulta];",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 900,
-        "y": 1160,
-        "wires": [
-            [
-                "9a73929ca5af6ce2",
-                "050cc3cdcead84c0"
-            ]
-        ]
-    },
-    {
-        "id": "a1e8e109ae998988",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Dispositivo",
-        "func": "flow.set(\"device\", msg.payload);\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 570,
-        "y": 920,
-        "wires": [
-            [
-                "cf9d5507a46779e8"
-            ]
-        ]
-    },
-    {
-        "id": "263156bfc802c90f",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "Sensor",
-        "func": "flow.set(\"sensor\", msg.payload);\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 560,
-        "y": 980,
-        "wires": [
-            [
-                "cf9d5507a46779e8"
-            ]
-        ]
-    },
-    {
-        "id": "8b3a924f0ceb84f6",
-        "type": "function",
-        "z": "f02c3e3a742a7131",
-        "name": "borrarGrafica",
-        "func": "msg.payload = [];\nmsg.topic = flow.get(\"sensor\") || \"sensor\";\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1570,
-        "y": 940,
-        "wires": [
-            [
-                "a5ee9c27c9053122"
-            ]
-        ]
-    },
-    {
-        "id": "a5ee9c27c9053122",
-        "type": "delay",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "pauseType": "delay",
-        "timeout": "100",
-        "timeoutUnits": "milliseconds",
-        "rate": "1",
-        "nbRateUnits": "1",
-        "rateUnits": "second",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": false,
-        "allowrate": false,
-        "outputs": 1,
-        "x": 1750,
-        "y": 940,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "46c1df3c2bdd81e0",
-        "type": "ui_switch",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "label": "Relé 1",
-        "tooltip": "",
-        "group": "f4dc5f7cd9c29e17",
-        "order": 1,
-        "width": 6,
-        "height": 2,
-        "passthru": true,
-        "decouple": "false",
-        "topic": "C/rele",
-        "topicType": "msg",
-        "style": "",
-        "onvalue": "RELAY1_ON",
-        "onvalueType": "str",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "RELAY1_OFF",
-        "offvalueType": "str",
-        "officon": "",
-        "offcolor": "",
-        "animate": false,
-        "className": "",
-        "x": 390,
-        "y": 740,
-        "wires": [
-            [
-                "f3c843e467a7ae3c"
-            ]
-        ]
-    },
-    {
-        "id": "f3c843e467a7ae3c",
-        "type": "mqtt out",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "topic": "C/rele",
-        "qos": "0",
-        "retain": "false",
-        "respTopic": "",
-        "contentType": "",
+        "broker": "eac1f1f7.ala.us-east-1.emqxsl.com",
+        "port": "8883",
+        "tls": "cb652ce94d556fbd",
+        "clientid": "nodeRed_HP",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "5",
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
         "userProps": "",
-        "correl": "",
-        "expiry": "",
-        "broker": "a7cdda9de3af3944",
-        "x": 530,
-        "y": 760,
-        "wires": []
+        "sessionExpiry": ""
     },
     {
-        "id": "b93a61f5158cfdfa",
-        "type": "ui_switch",
-        "z": "f02c3e3a742a7131",
-        "name": "",
-        "label": "Relé 2",
-        "tooltip": "",
-        "group": "f4dc5f7cd9c29e17",
-        "order": 2,
+        "id": "6dfec7a6f4085f80",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "be2e9870bf787ce9",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "ec5a1027221ae931",
+        "type": "ui_group",
+        "name": "Temperatura",
+        "tab": "6dfec7a6f4085f80",
+        "order": 1,
+        "disp": true,
         "width": 6,
-        "height": 2,
-        "passthru": true,
-        "decouple": "false",
-        "topic": "C/rele",
-        "topicType": "msg",
-        "style": "",
-        "onvalue": "RELAY2_ON",
-        "onvalueType": "str",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "RELAY2_OFF",
-        "offvalueType": "str",
-        "officon": "",
-        "offcolor": "",
-        "animate": false,
-        "className": "",
-        "x": 390,
-        "y": 800,
-        "wires": [
-            [
-                "f3c843e467a7ae3c"
-            ]
-        ]
+        "collapse": false,
+        "className": ""
     },
     {
-        "id": "4c586c879ae077df",
-        "type": "debug",
+        "id": "ui-controls",
+        "type": "ui_tab",
         "z": "f02c3e3a742a7131",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 1180,
-        "y": 480,
-        "wires": []
+        "name": "Controles",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "broker-mqtt",
+        "type": "mqtt-broker",
+        "name": "Broker EMQX",
+        "broker": "eac1f1f7.ala.us-east-1.emqxsl.com",
+        "port": "8883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "e8f832682396ab04",
+        "type": "MySQLdatabase",
+        "name": "sensores",
+        "host": "localhost",
+        "port": "3306",
+        "db": "sensores",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "1360d417885af170",
+        "type": "ui_tab",
+        "name": "Histórico",
+        "icon": "fa-line-chart",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "787c46190baaf10e",
+        "type": "ui_group",
+        "name": "Consulta",
+        "tab": "1360d417885af170",
+        "order": 2,
+        "disp": true,
+        "width": 25,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "cc29813f61b2f3d9",
+        "type": "ui_group",
+        "name": "Filtros",
+        "tab": "1360d417885af170",
+        "order": 1,
+        "disp": true,
+        "width": 5,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c18fefd4454d400a",
+        "type": "ui_group",
+        "name": "Temperatura",
+        "tab": "ui-controls",
+        "order": 1,
+        "disp": true,
+        "width": 12,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "57a7853f4c06145a",
+        "type": "ui_group",
+        "name": "Humedad",
+        "tab": "ui-controls",
+        "order": 2,
+        "disp": true,
+        "width": 12,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "f4dc5f7cd9c29e17",
+        "type": "ui_group",
+        "name": "Relés",
+        "tab": "ui-controls",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
     },
     {
         "id": "8f163853f5945885",
@@ -2033,142 +681,1576 @@
         "height": 1
     },
     {
-        "id": "a7cdda9de3af3944",
-        "type": "mqtt-broker",
-        "name": "",
-        "broker": "eac1f1f7.ala.us-east-1.emqxsl.com",
-        "port": "8883",
-        "tls": "cb652ce94d556fbd",
-        "clientid": "nodeRed_HP",
-        "autoConnect": true,
-        "usetls": true,
-        "protocolVersion": "5",
-        "keepalive": 60,
-        "cleansession": true,
-        "autoUnsubscribe": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthRetain": "false",
-        "birthPayload": "",
-        "birthMsg": {},
-        "closeTopic": "",
-        "closeQos": "0",
-        "closeRetain": "false",
-        "closePayload": "",
-        "closeMsg": {},
-        "willTopic": "",
-        "willQos": "0",
-        "willRetain": "false",
-        "willPayload": "",
-        "willMsg": {},
-        "userProps": "",
-        "sessionExpiry": ""
-    },
-    {
-        "id": "e8f832682396ab04",
-        "type": "MySQLdatabase",
-        "name": "sensores",
-        "host": "localhost",
-        "port": "3306",
-        "db": "sensores",
-        "tz": "",
-        "charset": "UTF8"
-    },
-    {
-        "id": "c18fefd4454d400a",
-        "type": "ui_group",
-        "name": "Temperatura",
-        "tab": "ui-controls",
-        "order": 1,
-        "disp": true,
-        "width": 12,
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "57a7853f4c06145a",
-        "type": "ui_group",
-        "name": "Humedad",
-        "tab": "ui-controls",
-        "order": 2,
-        "disp": true,
-        "width": 12,
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "cc29813f61b2f3d9",
-        "type": "ui_group",
-        "name": "Filtros",
-        "tab": "1360d417885af170",
-        "order": 1,
-        "disp": true,
-        "width": 5,
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "787c46190baaf10e",
-        "type": "ui_group",
-        "name": "Consulta",
-        "tab": "1360d417885af170",
-        "order": 2,
-        "disp": true,
-        "width": 25,
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "f4dc5f7cd9c29e17",
-        "type": "ui_group",
-        "name": "Relés",
-        "tab": "ui-controls",
-        "order": 3,
-        "disp": true,
-        "width": 6,
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "cb652ce94d556fbd",
-        "type": "tls-config",
-        "name": "",
-        "cert": "",
-        "key": "",
-        "ca": "",
-        "certname": "",
-        "keyname": "",
-        "caname": "emqxsl-ca.crt",
-        "servername": "",
-        "verifyservercert": false,
-        "alpnprotocol": ""
-    },
-    {
-        "id": "ui-controls",
-        "type": "ui_tab",
+        "id": "268a4edfe2b96c43",
+        "type": "mqtt in",
         "z": "f02c3e3a742a7131",
-        "name": "Controles",
-        "icon": "dashboard",
+        "name": "ESP8266 A Temperatura",
+        "topic": "A/temperatura",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "a7cdda9de3af3944",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 260,
+        "wires": [
+            [
+                "bacc3e220a062dfb"
+            ]
+        ]
+    },
+    {
+        "id": "6c04068b0f235dbc",
+        "type": "mqtt in",
+        "z": "f02c3e3a742a7131",
+        "name": "ESP8266 A Humedad",
+        "topic": "A/humedad",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "a7cdda9de3af3944",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 300,
+        "wires": [
+            [
+                "cbc4f4895a95d1c9"
+            ]
+        ]
+    },
+    {
+        "id": "d3f095e98aefce53",
+        "type": "mqtt in",
+        "z": "f02c3e3a742a7131",
+        "name": "ESP8266 B Temperatura",
+        "topic": "B/temperatura",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "a7cdda9de3af3944",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 340,
+        "wires": [
+            [
+                "158d69737f3992f0"
+            ]
+        ]
+    },
+    {
+        "id": "7a20e46a1ce0e05b",
+        "type": "mqtt in",
+        "z": "f02c3e3a742a7131",
+        "name": "ESP8266 B Humedad",
+        "topic": "B/humedad",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "a7cdda9de3af3944",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 380,
+        "wires": [
+            [
+                "a04502888365c1ce"
+            ]
+        ]
+    },
+    {
+        "id": "34893a2780632031",
+        "type": "mqtt in",
+        "z": "f02c3e3a742a7131",
+        "name": "ESP32 A Temperatura",
+        "topic": "C/temperatura",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "a7cdda9de3af3944",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 420,
+        "wires": [
+            [
+                "72a1d451241a7e45"
+            ]
+        ]
+    },
+    {
+        "id": "0a4cd0d8ea399498",
+        "type": "mqtt in",
+        "z": "f02c3e3a742a7131",
+        "name": "ESP32 A Humedad",
+        "topic": "C/humedad",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "a7cdda9de3af3944",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 460,
+        "wires": [
+            [
+                "d4bf14f7b5974e7b"
+            ]
+        ]
+    },
+    {
+        "id": "bacc3e220a062dfb",
+        "type": "change",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"temperatura\":msg.payload}",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 260,
+        "wires": [
+            [
+                "e2420a8373e26b3a"
+            ]
+        ]
+    },
+    {
+        "id": "cbc4f4895a95d1c9",
+        "type": "change",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"humedad\":msg.payload}",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 300,
+        "wires": [
+            [
+                "e2420a8373e26b3a"
+            ]
+        ]
+    },
+    {
+        "id": "158d69737f3992f0",
+        "type": "change",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"temperatura\":msg.payload}",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 340,
+        "wires": [
+            [
+                "a25b06bf4a72dc11"
+            ]
+        ]
+    },
+    {
+        "id": "a04502888365c1ce",
+        "type": "change",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"humedad\":msg.payload}",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 380,
+        "wires": [
+            [
+                "a25b06bf4a72dc11"
+            ]
+        ]
+    },
+    {
+        "id": "72a1d451241a7e45",
+        "type": "change",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"temperatura\":msg.payload}",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 420,
+        "wires": [
+            [
+                "6f65c63a024c82ce"
+            ]
+        ]
+    },
+    {
+        "id": "d4bf14f7b5974e7b",
+        "type": "change",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"humedad\":msg.payload}",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 460,
+        "wires": [
+            [
+                "6f65c63a024c82ce"
+            ]
+        ]
+    },
+    {
+        "id": "e2420a8373e26b3a",
+        "type": "join",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": true,
+        "timeout": "1",
+        "count": "2",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 710,
+        "y": 280,
+        "wires": [
+            [
+                "1cb1f89282832195"
+            ]
+        ]
+    },
+    {
+        "id": "a25b06bf4a72dc11",
+        "type": "join",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": true,
+        "timeout": "1",
+        "count": "2",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 710,
+        "y": 360,
+        "wires": [
+            [
+                "1d716ac5cfe28616"
+            ]
+        ]
+    },
+    {
+        "id": "6f65c63a024c82ce",
+        "type": "join",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": true,
+        "timeout": "1",
+        "count": "2",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 710,
+        "y": 440,
+        "wires": [
+            [
+                "266304d9c874bd36"
+            ]
+        ]
+    },
+    {
+        "id": "1cb1f89282832195",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Set Device",
+        "func": "msg.device = \"A\"\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 280,
+        "wires": [
+            [
+                "3591118be0794471",
+                "5d04490b1423e1fa",
+                "d06a8640c6a7b41c"
+            ]
+        ]
+    },
+    {
+        "id": "2518fcb0301ac0d8",
+        "type": "inject",
+        "z": "f02c3e3a742a7131",
+        "name": "A/Temperatura",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "A/temperatura",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 80,
+        "y": 540,
+        "wires": [
+            [
+                "724b209f014f34b1"
+            ]
+        ]
+    },
+    {
+        "id": "724b209f014f34b1",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "function random",
+        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "376788b3c6fbc0f7",
+        "type": "inject",
+        "z": "f02c3e3a742a7131",
+        "name": "A/Humedad",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "A/Humedad",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 70,
+        "y": 580,
+        "wires": [
+            [
+                "f6ffdd8d9a2e4248"
+            ]
+        ]
+    },
+    {
+        "id": "0daa46356c0ad6f1",
+        "type": "inject",
+        "z": "f02c3e3a742a7131",
+        "name": "B/Temperatura",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "B/Temperatura",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 80,
+        "y": 620,
+        "wires": [
+            [
+                "885c1d4d64beb540"
+            ]
+        ]
+    },
+    {
+        "id": "60bc68fd35c427cb",
+        "type": "inject",
+        "z": "f02c3e3a742a7131",
+        "name": "B/Humedad",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "B/Humedad",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 70,
+        "y": 660,
+        "wires": [
+            [
+                "625ad097456709c3"
+            ]
+        ]
+    },
+    {
+        "id": "f3359c56e9b64a14",
+        "type": "inject",
+        "z": "f02c3e3a742a7131",
+        "name": "C/Temperatura",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "C/Temperatura",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 80,
+        "y": 700,
+        "wires": [
+            [
+                "3d7005874718cf2e"
+            ]
+        ]
+    },
+    {
+        "id": "38462b13444bbb62",
+        "type": "inject",
+        "z": "f02c3e3a742a7131",
+        "name": "C/Humedad",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "C/Humedad",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 70,
+        "y": 740,
+        "wires": [
+            [
+                "26e607a1bd55cb22"
+            ]
+        ]
+    },
+    {
+        "id": "f6ffdd8d9a2e4248",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "function random",
+        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "885c1d4d64beb540",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "function random",
+        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "625ad097456709c3",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "function random",
+        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3d7005874718cf2e",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "function random",
+        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "26e607a1bd55cb22",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "function random",
+        "func": "msg.payload = Math.round(Math.random()*100*100)/100;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1d716ac5cfe28616",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Set Device",
+        "func": "msg.device = \"B\"\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 360,
+        "wires": [
+            [
+                "3591118be0794471",
+                "5d04490b1423e1fa",
+                "d06a8640c6a7b41c"
+            ]
+        ]
+    },
+    {
+        "id": "266304d9c874bd36",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Set Device",
+        "func": "msg.device = \"C\"\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 440,
+        "wires": [
+            [
+                "3591118be0794471",
+                "5d04490b1423e1fa",
+                "d06a8640c6a7b41c"
+            ]
+        ]
+    },
+    {
+        "id": "7ba381ee27d2ed20",
+        "type": "mysql",
+        "z": "f02c3e3a742a7131",
+        "mydb": "e8f832682396ab04",
+        "name": "Base de datos",
+        "x": 1480,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3591118be0794471",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "INSERT",
+        "func": "msg.topic = \"INSERT INTO datos (dispositivo, temperatura, humedad, timestamp) VALUES (?, ?, ?, ?)\";\nmsg.payload = [msg.device, msg.payload.temperatura, msg.payload.humedad, Date.now()];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1260,
+        "y": 360,
+        "wires": [
+            [
+                "7ba381ee27d2ed20"
+            ]
+        ]
+    },
+    {
+        "id": "ecfb732cbea032cd",
+        "type": "ui_dropdown",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "label": "Seleccionar dispositivo T",
+        "tooltip": "",
+        "place": "Seleccionar dispositivo",
+        "group": "c18fefd4454d400a",
         "order": 1,
-        "disabled": false,
-        "hidden": false
+        "width": 12,
+        "height": 1,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Dispositivo A",
+                "value": "A",
+                "type": "str"
+            },
+            {
+                "label": "Dispositivo B",
+                "value": "B",
+                "type": "str"
+            },
+            {
+                "label": "Dispositivo C",
+                "value": "C",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "deviceSeleccionado",
+        "topicType": "flow",
+        "className": "",
+        "x": 510,
+        "y": 580,
+        "wires": [
+            [
+                "11d833944a3ba546"
+            ]
+        ]
     },
     {
-        "id": "1360d417885af170",
-        "type": "ui_tab",
-        "name": "Histórico",
-        "icon": "fa-line-chart",
+        "id": "11d833944a3ba546",
+        "type": "change",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "deviceSeleccionado",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg",
+                "dc": true
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 840,
+        "y": 580,
+        "wires": [
+            [
+                "5d04490b1423e1fa"
+            ]
+        ]
+    },
+    {
+        "id": "5d04490b1423e1fa",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Compara",
+        "func": "let seleccionado = flow.get(\"deviceSeleccionado\");\nif (msg.device === seleccionado) {\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1340,
+        "y": 580,
+        "wires": [
+            [
+                "e8cbaa67b2f8b90f"
+            ]
+        ]
+    },
+    {
+        "id": "e8cbaa67b2f8b90f",
+        "type": "ui_artlessgauge",
+        "z": "f02c3e3a742a7131",
+        "group": "c18fefd4454d400a",
         "order": 3,
-        "disabled": false,
-        "hidden": false
+        "width": 10,
+        "height": 10,
+        "name": "Temperatura",
+        "icon": "fa-thermometer-half",
+        "label": "Temperatura",
+        "unit": "ºC",
+        "layout": "radial",
+        "decimals": "2",
+        "differential": false,
+        "minmax": true,
+        "colorTrack": "#555555",
+        "style": "",
+        "colorFromTheme": true,
+        "property": "payload.temperatura",
+        "secondary": "secondary",
+        "inline": false,
+        "animate": true,
+        "sectors": [
+            {
+                "val": 0,
+                "col": "#ff0000",
+                "t": "min",
+                "dot": 0
+            },
+            {
+                "val": 33,
+                "col": "#ffff00",
+                "t": "sec",
+                "dot": 0
+            },
+            {
+                "val": 66,
+                "col": "#00ffff",
+                "t": "sec",
+                "dot": 0
+            },
+            {
+                "val": 100,
+                "col": "#00ffff",
+                "t": "max",
+                "dot": 0
+            }
+        ],
+        "lineWidth": "15",
+        "bgcolorFromTheme": true,
+        "diffCenter": "",
+        "x": 1570,
+        "y": 580,
+        "wires": []
     },
     {
-        "id": "91287b016bca3c31",
+        "id": "6949ed97a4096530",
+        "type": "ui_dropdown",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "label": "Seleccionar dispositivo H",
+        "tooltip": "",
+        "place": "Seleccionar dispositivo",
+        "group": "57a7853f4c06145a",
+        "order": 1,
+        "width": 12,
+        "height": 1,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Dispositivo A",
+                "value": "A",
+                "type": "str"
+            },
+            {
+                "label": "Dispositivo B",
+                "value": "B",
+                "type": "str"
+            },
+            {
+                "label": "Dispositivo C",
+                "value": "C",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "deviceSeleccionado",
+        "topicType": "flow",
+        "className": "",
+        "x": 510,
+        "y": 640,
+        "wires": [
+            [
+                "6d222ec4ccca0c1d"
+            ]
+        ]
+    },
+    {
+        "id": "6d222ec4ccca0c1d",
+        "type": "change",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "deviceSeleccionado",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg",
+                "dc": true
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 840,
+        "y": 640,
+        "wires": [
+            [
+                "d06a8640c6a7b41c"
+            ]
+        ]
+    },
+    {
+        "id": "d06a8640c6a7b41c",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Compara",
+        "func": "let seleccionado = flow.get(\"deviceSeleccionado\");\nif (msg.device === seleccionado) {\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1340,
+        "y": 640,
+        "wires": [
+            [
+                "8c7ac737caac6fab"
+            ]
+        ]
+    },
+    {
+        "id": "8c7ac737caac6fab",
+        "type": "ui_artlessgauge",
+        "z": "f02c3e3a742a7131",
+        "group": "57a7853f4c06145a",
+        "order": 3,
+        "width": 10,
+        "height": 10,
+        "name": "Humedad",
+        "icon": "fa-tint",
+        "label": "Humedad",
+        "unit": "%",
+        "layout": "radial",
+        "decimals": "2",
+        "differential": false,
+        "minmax": false,
+        "colorTrack": "#555555",
+        "style": "5,5",
+        "colorFromTheme": true,
+        "property": "payload.humedad",
+        "secondary": "secondary",
+        "inline": false,
+        "animate": true,
+        "sectors": [
+            {
+                "val": 0,
+                "col": "#95bbf9",
+                "t": "min",
+                "dot": 0
+            },
+            {
+                "val": 33,
+                "col": "#4051ce",
+                "t": "sec",
+                "dot": 0
+            },
+            {
+                "val": 66,
+                "col": "#002aff",
+                "t": "sec",
+                "dot": 0
+            },
+            {
+                "val": 100,
+                "col": "#002aff",
+                "t": "max",
+                "dot": 0
+            }
+        ],
+        "lineWidth": "15",
+        "bgcolorFromTheme": true,
+        "diffCenter": "",
+        "x": 1560,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "0d978c6b2cf1e276",
+        "type": "ui_dropdown",
+        "z": "f02c3e3a742a7131",
+        "name": "Dispositivo",
+        "label": "Dispositivo",
+        "tooltip": "",
+        "place": "Select option",
+        "group": "cc29813f61b2f3d9",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Dispositivo A",
+                "value": "A",
+                "type": "str"
+            },
+            {
+                "label": "Dispositivo B",
+                "value": "B",
+                "type": "str"
+            },
+            {
+                "label": "Dispositivo C",
+                "value": "C",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "payload",
+        "topicType": "msg",
+        "className": "",
+        "x": 390,
+        "y": 920,
+        "wires": [
+            [
+                "a1e8e109ae998988"
+            ]
+        ]
+    },
+    {
+        "id": "969a7f84715d816d",
+        "type": "ui_dropdown",
+        "z": "f02c3e3a742a7131",
+        "name": "Sensor",
+        "label": "Sensor",
+        "tooltip": "",
+        "place": "Select option",
+        "group": "cc29813f61b2f3d9",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Temperatura",
+                "value": "temperatura",
+                "type": "str"
+            },
+            {
+                "label": "Humedad",
+                "value": "humedad",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "payload",
+        "topicType": "msg",
+        "className": "",
+        "x": 380,
+        "y": 980,
+        "wires": [
+            [
+                "263156bfc802c90f"
+            ]
+        ]
+    },
+    {
+        "id": "2ca2377d86e0b463",
+        "type": "ui_date_picker",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "label": "Inicio",
+        "group": "cc29813f61b2f3d9",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "topic": "payload",
+        "topicType": "msg",
+        "className": "",
+        "x": 370,
+        "y": 1040,
+        "wires": [
+            [
+                "e27d102362aed02f"
+            ]
+        ]
+    },
+    {
+        "id": "14e9570797c9a0fe",
+        "type": "ui_date_picker",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "label": "Fin",
+        "group": "cc29813f61b2f3d9",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "topic": "payload",
+        "topicType": "msg",
+        "className": "",
+        "x": 370,
+        "y": 1100,
+        "wires": [
+            [
+                "b66e53eb7eca76cb"
+            ]
+        ]
+    },
+    {
+        "id": "cf9d5507a46779e8",
+        "type": "join",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "mode": "custom",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "payload",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": true,
+        "timeout": "",
+        "count": "4",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 790,
+        "y": 1020,
+        "wires": [
+            [
+                "418ce504d63b0569"
+            ]
+        ]
+    },
+    {
+        "id": "e27d102362aed02f",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Fecha Inicio",
+        "func": "flow.set(\"fechaInicio\", new Date(msg.payload).getTime());\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 1040,
+        "wires": [
+            [
+                "cf9d5507a46779e8"
+            ]
+        ]
+    },
+    {
+        "id": "b66e53eb7eca76cb",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Fecha Fin",
+        "func": "flow.set(\"fechaFin\", new Date(msg.payload).getTime());\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 1100,
+        "wires": [
+            [
+                "cf9d5507a46779e8"
+            ]
+        ]
+    },
+    {
+        "id": "418ce504d63b0569",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Limpiar payload",
+        "func": "delete msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 1020,
+        "wires": [
+            [
+                "9a73929ca5af6ce2"
+            ]
+        ]
+    },
+    {
+        "id": "9a73929ca5af6ce2",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "SELECT",
+        "func": "let dispositivo = flow.get(\"device\");\nlet sensor = flow.get(\"sensor\");\nlet inicio = flow.get(\"fechaInicio\");\nlet fin = flow.get(\"fechaFin\");\n\nif (!dispositivo || !sensor || !inicio || !fin) {\n  node.warn(\"Faltan parámetros para ejecutar la consulta\");\n  return null;\n}\n\nmsg.topic = `SELECT timestamp, ${sensor} FROM datos WHERE dispositivo = '${dispositivo}' AND timestamp BETWEEN ${inicio} AND ${fin} ORDER BY timestamp ASC`;\nmsg.sensor = sensor;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1160,
+        "y": 1020,
+        "wires": [
+            [
+                "9f90f3c1c70a3294"
+            ]
+        ]
+    },
+    {
+        "id": "9f90f3c1c70a3294",
+        "type": "mysql",
+        "z": "f02c3e3a742a7131",
+        "mydb": "e8f832682396ab04",
+        "name": "Base de datos",
+        "x": 1420,
+        "y": 1020,
+        "wires": [
+            [
+                "4b0186a50416653a"
+            ]
+        ]
+    },
+    {
+        "id": "4b0186a50416653a",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "FORMAT",
+        "func": "let sensor = msg.sensor || flow.get(\"sensor\") || \"sensor\";\n\n// Si ya está formateado (viene del limpiador), lo dejamos pasar\nif (Array.isArray(msg.payload) && msg.payload[0]?.timestamp && msg.payload[0]?.payload !== undefined) {\n  return [msg.payload];\n}\n\n// Si viene de la base de datos, lo formateamos\nif (Array.isArray(msg.payload)) {\n  msg.payload = msg.payload.map(row => ({\n    topic: sensor,\n    payload: row[sensor],\n    timestamp: new Date(row.timestamp).toISOString()\n  }));\n  return [msg.payload];\n}\n\n// Si no es nada útil, lo ignoramos\nnode.warn(\"msg.payload no es un array válido\");\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1660,
+        "y": 1020,
+        "wires": [
+            [
+                "050cc3cdcead84c0"
+            ]
+        ]
+    },
+    {
+        "id": "050cc3cdcead84c0",
+        "type": "ui_chart",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "group": "787c46190baaf10e",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Gráfica",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "DD/MM/YYYY HH:mm",
+        "interpolate": "linear",
+        "nodata": "Ingrese los parámetros de búsqueda",
+        "dot": true,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "52",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "604800",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1900,
+        "y": 1020,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "87db242283caadf4",
+        "type": "ui_button",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "group": "cc29813f61b2f3d9",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Consulta",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "consultar",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 800,
+        "y": 1160,
+        "wires": [
+            [
+                "bb29e0b597c7b299"
+            ]
+        ]
+    },
+    {
+        "id": "030dc104ef5d63a8",
+        "type": "ui_button",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "group": "cc29813f61b2f3d9",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Borrar",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "[]",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 1570,
+        "y": 1160,
+        "wires": [
+            [
+                "050cc3cdcead84c0"
+            ]
+        ]
+    },
+    {
+        "id": "bb29e0b597c7b299",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Borrar/Consultar",
+        "func": "let sensor = flow.get(\"sensor\") || \"sensor\";\n\n// Salida 1: borrar gráfica\nlet borrar = {\n  payload: [],\n  topic: sensor\n};\n\n// Salida 2: señal para ejecutar consulta\nlet consulta = {\n  payload: \"consultar\"\n};\n\nreturn [borrar, consulta];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1160,
+        "wires": [
+            [
+                "9a73929ca5af6ce2",
+                "050cc3cdcead84c0"
+            ]
+        ]
+    },
+    {
+        "id": "a1e8e109ae998988",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Device",
+        "func": "flow.set(\"device\", msg.payload);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 920,
+        "wires": [
+            [
+                "cf9d5507a46779e8"
+            ]
+        ]
+    },
+    {
+        "id": "263156bfc802c90f",
+        "type": "function",
+        "z": "f02c3e3a742a7131",
+        "name": "Sensor",
+        "func": "flow.set(\"sensor\", msg.payload);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 980,
+        "wires": [
+            [
+                "cf9d5507a46779e8"
+            ]
+        ]
+    },
+    {
+        "id": "46c1df3c2bdd81e0",
+        "type": "ui_switch",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "label": "Relé 1",
+        "tooltip": "",
+        "group": "f4dc5f7cd9c29e17",
+        "order": 1,
+        "width": 6,
+        "height": 2,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "C/rele",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "RELAY1_ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "RELAY1_OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 450,
+        "y": 740,
+        "wires": [
+            [
+                "f3c843e467a7ae3c"
+            ]
+        ]
+    },
+    {
+        "id": "f3c843e467a7ae3c",
+        "type": "mqtt out",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "topic": "C/rele",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a7cdda9de3af3944",
+        "x": 590,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "b93a61f5158cfdfa",
+        "type": "ui_switch",
+        "z": "f02c3e3a742a7131",
+        "name": "",
+        "label": "Relé 2",
+        "tooltip": "",
+        "group": "f4dc5f7cd9c29e17",
+        "order": 2,
+        "width": 6,
+        "height": 2,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "C/rele",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "RELAY2_ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "RELAY2_OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 450,
+        "y": 800,
+        "wires": [
+            [
+                "f3c843e467a7ae3c"
+            ]
+        ]
+    },
+    {
+        "id": "6077ea2c9bcb37e3",
         "type": "global-config",
         "env": [],
         "modules": {
-            "node-red-node-mysql": "2.0.0",
             "node-red-dashboard": "3.6.6",
+            "node-red-node-mysql": "2.0.0",
             "node-red-contrib-ui-artless-gauge": "0.3.12"
         }
     }
