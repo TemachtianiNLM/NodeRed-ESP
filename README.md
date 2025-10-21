@@ -48,6 +48,10 @@ Para la programación de las tarjetas de desarrollo se usa el IDE VSCODE, con la
 
 ### ESP8266 - Versión 1: Sin autenticación TLS
 
+#### Diagrama de conexión
+
+![Diagrama de conexión](/img/ESP8266_conexion.png)
+
 El nombre del archivo es: [main_esp8266v1](NodeRedESP_Codigo/src/main_esp8266v1.cpp), haciendo referencia a que es la version 1 de dicho archivo.
 
 #### Librerias usadas
@@ -364,7 +368,7 @@ Por último debemos configurar la gráfica que se mostrará, para ellos usaremos
 
 Para poder crear una base de datos en Node-Red primero es necesario instalar algún programa de base de datos en la PC, en este caso se instala [MariaDB](https://mariadb.org/download/?t=mariadb&p=mariadb&r=12.0.2&os=windows&cpu=x86_64&pkg=msi&mirror=accretive). Durante el proceso de instalación se pedira crear una usuario y contraseña (credenciales de acceso a la base de datos).
 
-#### Crar la base de datos 
+#### Crear la base de datos 
 
 Una vez instalado MariaDB, accedemos a la terminal de MariaDB.
 
@@ -375,16 +379,167 @@ En la terminal pondremos los siguientes comandos:
 ```bash
 mysql -u root -p
 ```
+Creamos la base de datos
 ```sql
 CREATE DATABASE nombre_de_la_base;
 ```
+Definimo la base de datos creada como la base activa
 ```sql
 USE sensores;
 ```
+Creamos una nueva tabla dentro de la base de datos, aquí se alojaran los datos de los sensores. Tendrá 5 columans | ID | Dispositivo | Temperatura | Humedad | Fecha |
 ```sql
 CREATE TABLE datos (id INT AUTO_INCREMENT PRIMARY KEY, dispositivo VARCHAR(10), temperatura FLOAT, humedad FLOAT, timestamp BIGINT );
 ```
+Comprobamos que la tabla se creo de manera correcta
 ```sql
 SELECT * FROM datos;
 ```
+#### Insertar datos en la base de datos
+
+Para insertar los datos de los sensores en la base de datos se usa un nodo función conectado directamente a la base de datos
+
+![insertar datos](/img/F26.png)
+
+**Nodo function**
+
+![insertar datos](/img/F27.png)
+
+*Código:*
+
+```javascript
+msg.topic = "INSERT INTO datos (dispositivo, temperatura, humedad, timestamp) VALUES (?, ?, ?, ?)";
+msg.payload = [msg.device, msg.payload.temperatura, msg.payload.humedad, Date.now()];
+return msg;
+```
+
+**Nodo mysql**
+
+![base de datos](/img/F28.png)
+![base de datos](/img/F29.png)
+
+#### Gráfica de hsitorial
+
+Se crea un nuevo *dashboard* en el cual el usuario podrá seleccionar el **dispositivo**, **sensor**, **fecha de inicio** y **fecha de fin**, para obtener una gráfica de los sensores. Además de dos botones uno para realizar la consulta con los datos especificados y otro mas para borrar la gráfica.
+
+![historial](/img/F30.png)
+
+**Nodos dropdown**
+Estos nodos permiten seleccionar el dispositivo y sensor para la gráfica
+
+![historial](/img/F31.png)
+
+Los dos nodos deben pertenecer a un nuevo grupo llamado [Histórico] Filtros, para ponerlos en un nuevo dashboard
+
+![historial](/img/F32.png)
+![historial](/img/F33.png)
+
+**Nodos function**
+
+Los nodos *function 7* y *function 8*, convierten la selección del usuario a un objeto-mensaje. Los nodos *Fecha Inicio* y *Fecha Fin* convierten las fechas ingresadas por el usuario a formato UNIX ya que la tabla de la base de datos usa formato UNIX en la columna *timestamp*.
+
+![historial](/img/F34.png)
+
+*Código:*
+```javascript
+flow.set("device", msg.payload);
+return null;
+```
+![historial](/img/F35.png)
+
+*Código:*
+```javascript
+flow.set("sensor", msg.payload);
+return null;
+```
+
+![historial](/img/F36.png)
+
+*Código:*
+```javascript
+flow.set("fechaInicio", new Date(msg.payload).getTime());
+return null;
+```
+![historial](/img/F37.png)
+
+*Código:*
+```javascript
+flow.set("fechaFin", new Date(msg.payload).getTime());
+return null;
+
+```
+
+**Nodo join 4+**
+
+Crea un mensaje uniendo los datos ingresados por el usuario para despues poder crear en mensaje de consulta
+
+![historial](/img/F38.png)
+
+**Nodo Limpiar payload**
+
+Es un nodo *function* que limpia los datos del mensaje para quitar datos innecesarios.
+
+![historial](/img/F39.png)
+
+*Código:*
+```javascript
+delete msg.payload;
+return msg;
+```
+
+**Nodo function 4***
+
+Se encarga de crear el mensaje de consulta en formato *sql* para realizar la consulta a la base de datos.
+
+![historial](/img/F40.png)
+
+*Código:*
+```javascript
+let dispositivo = flow.get("device");
+let sensor = flow.get("sensor");
+let inicio = flow.get("fechaInicio");
+let fin = flow.get("fechaFin");
+
+if (!dispositivo || !sensor || !inicio || !fin) {
+  node.warn("Faltan parámetros para ejecutar la consulta");
+  return null;
+}
+
+msg.topic = `SELECT timestamp, ${sensor} FROM datos WHERE dispositivo = '${dispositivo}' AND timestamp BETWEEN ${inicio} AND ${fin} ORDER BY timestamp ASC`;
+msg.sensor = sensor;
+return msg;
+```
+**Nodo Consulta**
+
+Es un nodo tipo *button*, que como su nombre lo indica crea un boton para disparar una acción, en este caso la consulta a la base de datos.
+
+![historial](/img/F41.png)
+
+**Nodo function 6**
+
+Es un nodo *function* con dos salidas, primero enviará un mensaje para borrar los datos de la gráfica, basicamente la función borrar envía un arreglo vació a la gráfica. Al mismo tiempo se envía un mensaje que activa la consulta de datos a la base.
+
+![historial](/img/F42.png)
+
+```javascript
+let sensor = flow.get("sensor") || "sensor";
+
+// Salida 1: borrar gráfica
+let borrar = {
+  payload: [],
+  topic: sensor
+};
+
+// Salida 2: señal para ejecutar consulta
+let consulta = {
+  payload: "consultar"
+};
+
+return [borrar, consulta];
+```
+
+
+
+
+
 
