@@ -16,7 +16,7 @@ unsigned long lastPublish = 0;
 const unsigned long publishInterval = 5000;
 
 // 🟢 WiFi
-const char* ssid = "kalli";
+const char* ssid = "NEMACHTILOYAN";
 const char* password = "manchoas";
 
 // 🟢 MQTT

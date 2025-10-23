@@ -5,6 +5,9 @@
 #include <PubSubClient.h> // Para publicar y recibir mensajes usando el protocolo MQTT
 #include <DHT.h>  // Libreía para el sensor DHT11/DHT22
 
+// WiFi
+const char* ssid = "NEMACHTILOYAN";
+const char* password = "manchoas";
 
 // 🌐 EMQX Cloud (solo TLS)
 const char* mqtt_server = "eac1f1f7.ala.us-east-1.emqxsl.com";
