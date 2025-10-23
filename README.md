@@ -285,7 +285,7 @@ void loop() {
   - **Archivo:** [main_esp32v1.cpp](NodeRedESP_Codigo\src\main_esp32v1.cpp)
   - **Tipo:** Sistema IoT con control de relevadores
   - **Circuito de Conexión:**
-      [Circuito ESP32](/img/ESP32_conexion.png)
+      ![Circuito ESP32](/img/ESP32_conexion.png)
 
 #### 🎯 Descripción General
   Este código implementa un sistema IoT completo con ESP32 que:
